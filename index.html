@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>MadhurSantulan – Indian Diabetes & Diet Guide</title>
+  <meta name="description" content="Track blood sugar, explore Indian foods and their diabetes impact. India's homely diabetes guide."/>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Hind:wght@300;400;500;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">🪷</span>
+    <div>
+      <span class="brand-text">MadhurSantulan</span>
+      <span class="brand-hindi">मधुर संतुलन</span>
+    </div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="nav-link">Home</a></li>
+    <li><a href="#foods" class="nav-link">Indian Foods</a></li>
+    <li><a href="#tracker" class="nav-link">Sugar Tracker</a></li>
+    <li><a href="#analyzer" class="nav-link">Meal Analyzer</a></li>
+    <li><a href="#tips" class="nav-link">Daily Tips</a></li>
+    <li><a href="#myths" class="nav-link">Myths & Facts</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">🌿 India's Trusted Diabetes Guide</div>
+    <h1 class="hero-title">अपना खाना, अपनी सेहत<br/><span>Your Food, Your Health</span></h1>
+    <p class="hero-desc">Understand how your favourite Indian foods — from dal-chawal to mithai — affect your blood sugar. Simple, homely guidance for 77 million Indians.</p>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hnum">77M+</span><span class="hlabel">Indians with Diabetes</span></div>
+      <div class="hstat"><span class="hnum">130+</span><span class="hlabel">Foods Analysed</span></div>
+      <div class="hstat"><span class="hnum">100%</span><span class="hlabel">Free & Homely</span></div>
+    </div>
+    <div class="hero-btns">
+      <a href="#foods" class="btn-primary">Explore Foods 🥗</a>
+      <a href="#tracker" class="btn-outline">Track Sugar 📊</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <div class="float-tag t1">🫙 Karela – Top remedy</div>
+      <div class="float-tag t2">🌾 Methi – Lowers sugar</div>
+      <div class="float-tag t3">💛 Haldi – Anti-inflammatory</div>
+      <div class="hero-circle">
+        <div class="hero-emoji-grid">
+          <span>🥗</span><span>🌿</span><span>🫙</span>
+          <span>🍋</span><span>🪷</span><span>🥦</span>
+          <span>🌾</span><span>🍵</span><span>🧅</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARENESS STRIP -->
+<div class="strip">
+  <div class="strip-track">
+    <span>🩺 India has world's 2nd highest diabetic population</span>
+    <span>🍚 White rice GI=72 — switch to brown for GI=50</span>
+    <span>🥣 Eating dal before rice reduces sugar spikes by 20%</span>
+    <span>⏰ Small meals every 3 hrs better than 2 large meals</span>
+    <span>🚶 10-min walk after meals cuts glucose by 30%</span>
+    <span>🧄 Raw garlic on empty stomach helps insulin sensitivity</span>
+    <span>💧 8 glasses of water daily reduces HbA1c</span>
+  </div>
+</div>
+
+<!-- FOOD DATABASE -->
+<section class="section" id="foods">
+  <div class="sec-head">
+    <div class="sec-badge">🥘 Indian Food Database</div>
+    <h2>How Indian Foods Affect Your Sugar</h2>
+    <p>Browse 130+ common Indian foods — GI value, benefits & cautions for diabetics</p>
+  </div>
+  <div class="filter-row" id="filterRow">
+    <button class="filt active" data-f="all">All</button>
+    <button class="filt" data-f="green">✅ Safe</button>
+    <button class="filt" data-f="yellow">⚠️ Moderate</button>
+    <button class="filt" data-f="red">❌ Avoid</button>
+    <button class="filt" data-f="grains">🌾 Grains</button>
+    <button class="filt" data-f="veggies">🥦 Veggies</button>
+    <button class="filt" data-f="fruits">🍎 Fruits</button>
+    <button class="filt" data-f="sweets">🍮 Sweets</button>
+    <button class="filt" data-f="drinks">☕ Drinks</button>
+    <button class="filt" data-f="spices">🌿 Spices</button>
+    <button class="filt" data-f="dairy">🥛 Dairy</button>
+  </div>
+  <div class="search-wrap">
+    <input type="text" id="foodSearch" class="search-input" placeholder="🔍  Search dal, roti, chai, karela..."/>
+  </div>
+  <div class="food-grid" id="foodGrid"></div>
+  <div class="modal-overlay" id="foodModal">
+    <div class="modal-box" id="foodModalBox">
+      <button class="modal-close" id="foodModalClose">✕</button>
+      <div id="foodModalContent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GI CHART -->
+<section class="section sec-tint" id="chart">
+  <div class="sec-head">
+    <div class="sec-badge">📊 Visual Comparison</div>
+    <h2>Glycemic Index Chart</h2>
+    <p>GI &lt; 55 = Safe &nbsp;|&nbsp; 55–70 = Moderate &nbsp;|&nbsp; &gt;70 = High Risk</p>
+  </div>
+  <div class="chart-tabs" id="chartTabs">
+    <button class="ctab active" data-c="grains">Grains & Breads</button>
+    <button class="ctab" data-c="veggies">Vegetables</button>
+    <button class="ctab" data-c="fruits">Fruits</button>
+    <button class="ctab" data-c="sweets">Sweets & Drinks</button>
+  </div>
+  <div class="chart-wrap"><canvas id="giCanvas"></canvas></div>
+</section>
+
+<!-- SUGAR TRACKER -->
+<section class="section" id="tracker">
+  <div class="sec-head">
+    <div class="sec-badge">🩸 Sugar Tracker</div>
+    <h2>Log & Track Your Blood Sugar</h2>
+    <p>Personal diary for readings — see your trends, get insights</p>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3 class="card-title">📝 Add Reading</h3>
+      <div class="fg"><label>Reading Type</label>
+        <select id="readType" class="fc">
+          <option value="fasting">Fasting (Khali Pet)</option>
+          <option value="postmeal">Post-Meal (2 hrs after)</option>
+          <option value="random">Random</option>
+          <option value="bedtime">Bedtime</option>
+        </select>
+      </div>
+      <div class="fg"><label>Blood Sugar (mg/dL)</label>
+        <input type="number" id="sugarVal" class="fc" placeholder="e.g. 125" min="40" max="600"/>
+      </div>
+      <div class="fg"><label>What did you eat? (optional)</label>
+        <input type="text" id="mealNote" class="fc" placeholder="Dal chawal, sabzi roti..."/>
+      </div>
+      <div class="fg"><label>Date & Time</label>
+        <input type="datetime-local" id="readDate" class="fc"/>
+      </div>
+      <button class="btn-primary w100" id="addReadingBtn">+ Add Reading</button>
+      <div class="range-guide">
+        <div class="ri"><span class="dot green"></span>Normal: 70–99 (fasting)</div>
+        <div class="ri"><span class="dot yellow"></span>Pre-diabetic: 100–125</div>
+        <div class="ri"><span class="dot red"></span>Diabetic: 126+</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tracker-hdr">
+        <h3 class="card-title">📈 Your Trend</h3>
+        <div id="trackerStats"></div>
+      </div>
+      <canvas id="sugarChart" height="200"></canvas>
+      <div id="readingsList" class="readings-list"></div>
+      <button class="btn-danger" id="clearBtn" style="display:none">🗑️ Clear All</button>
+    </div>
+  </div>
+</section>
+
+<!-- MEAL ANALYZER -->
+<section class="section sec-tint" id="analyzer">
+  <div class="sec-head">
+    <div class="sec-badge">🔬 Meal Analyzer</div>
+    <h2>Analyze Your Indian Thali</h2>
+    <p>Select what you ate — get instant blood sugar impact analysis</p>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3 class="card-title">🍱 Build Your Thali</h3>
+      <div class="meal-pills" id="mealPills"></div>
+      <input type="text" id="customFood" class="fc" placeholder="Type any food..."/>
+      <button class="btn-outline mt8" id="addCustom">+ Add Custom</button>
+      <div class="sel-foods" id="selFoods"><p class="empty-sm">No foods selected yet!</p></div>
+      <button class="btn-primary w100 mt12" id="analyzeBtn">🔍 Analyze Meal</button>
+    </div>
+    <div class="card" id="analysisCard">
+      <h3 class="card-title">📋 Analysis Result</h3>
+      <div id="analysisResult"><div class="placeholder-box"><span>🍽️</span><p>Select foods & click Analyze!</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BMI -->
+<section class="section" id="bmi">
+  <div class="sec-head">
+    <div class="sec-badge">⚖️ BMI & Risk</div>
+    <h2>BMI Calculator & Diabetes Risk</h2>
+    <p>High BMI is a top risk factor for Type 2 diabetes in Indians</p>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3 class="card-title">📏 Your Details</h3>
+      <div class="fg"><label>Height (cm)</label><input type="number" id="bH" class="fc" placeholder="e.g. 165"/></div>
+      <div class="fg"><label>Weight (kg)</label><input type="number" id="bW" class="fc" placeholder="e.g. 70"/></div>
+      <div class="fg"><label>Age</label><input type="number" id="bA" class="fc" placeholder="e.g. 45"/></div>
+      <div class="fg"><label>Family History of Diabetes</label>
+        <select id="bFam" class="fc">
+          <option value="no">None</option>
+          <option value="one">One Parent</option>
+          <option value="both">Both Parents</option>
+        </select>
+      </div>
+      <div class="fg"><label>Physical Activity</label>
+        <select id="bAct" class="fc">
+          <option value="low">Low (desk job, no exercise)</option>
+          <option value="moderate">Moderate (walk daily)</option>
+          <option value="high">High (exercise 4+ days/week)</option>
+        </select>
+      </div>
+      <button class="btn-primary w100" id="calcBmi">Calculate BMI & Risk</button>
+    </div>
+    <div class="card" id="bmiCard">
+      <h3 class="card-title">Your Health Report</h3>
+      <div id="bmiResult"><div class="placeholder-box"><span>⚖️</span><p>Enter details to see your BMI & diabetes risk</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DAILY TIPS -->
+<section class="section sec-tint" id="tips">
+  <div class="sec-head">
+    <div class="sec-badge">💡 Ghar ki Salah</div>
+    <h2>Daily Tips for Indian Diabetics</h2>
+    <p>Simple wisdom rooted in Indian lifestyle & Ayurveda</p>
+  </div>
+  <div class="tips-grid" id="tipsGrid"></div>
+  <div class="tod-card">
+    <div class="tod-hdr"><span class="tod-badge">🌅 Tip of the Day</span><button class="btn-ghost" id="nextTip">Next →</button></div>
+    <p id="todText" class="tod-text"></p>
+  </div>
+</section>
+
+<!-- RECIPES -->
+<section class="section" id="recipes">
+  <div class="sec-head">
+    <div class="sec-badge">🍳 Diabetic-Friendly Recipes</div>
+    <h2>Healthy Indian Recipes</h2>
+    <p>Tasty recipes that keep your sugar in check</p>
+  </div>
+  <div class="recipe-grid" id="recipeGrid"></div>
+  <div class="modal-overlay" id="recipeModal">
+    <div class="modal-box" id="recipeModalBox">
+      <button class="modal-close" id="recipeModalClose">✕</button>
+      <div id="recipeModalContent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MYTHS -->
+<section class="section sec-tint" id="myths">
+  <div class="sec-head">
+    <div class="sec-badge">🔍 Sacch ya Jhooth?</div>
+    <h2>Myths vs Facts About Diabetes</h2>
+    <p>Bust misconceptions that may be harming your health</p>
+  </div>
+  <div class="myths-grid" id="mythsGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span>🪷</span> MadhurSantulan</div>
+    <p class="footer-tagline">मधुर संतुलन – Sweet Balance for a Healthy Life</p>
+    <p class="footer-disc">⚠️ For educational purposes only. Always consult your doctor before changing your diet.</p>
+    <p class="footer-copy">Made with ❤️ for India's 77 Million Diabetics</p>
+  </div>
+</footer>
+<button class="back-top" id="backTop">↑</button>
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
